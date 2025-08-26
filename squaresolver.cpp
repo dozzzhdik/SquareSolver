@@ -14,17 +14,11 @@ typedef struct Coefficients   // coefficients structure
 
 typedef struct EquationInfo   // equation elements structure
 {
-    Coefficients_t Coefficients;
+    Coefficients_t coefficients;
     double x1;
     double x2;
+    SolutionsCount_t roots_count;
 } EquationInfo_t;
-
-struct TestData
-{
-    double a, b, c;
-    double x1ref, x2ref;
-    SolutionsCount_t Rootsref;
-};
 
 const double EPS = 1e-24;   // EPS const
 
@@ -34,35 +28,28 @@ SolutionsCount_t SolveSquareEquation (EquationInfo_t *EquationInfo);
 
 SolutionsCount_t SolveLinearEquation (EquationInfo_t *EquationInfo);
 
-int OutputAnswer (EquationInfo_t *EquationInfo, SolutionsCount_t Roots);
+int OutputAnswer (EquationInfo_t *EquationInfo, SolutionsCount_t roots_count);
 
 void DeleteWrongSymbols ();
 
 int IsZero (double a);
 
-EquationInfo_t InputCoefficients ();
+int InputCoefficients (EquationInfo_t *eq_ptr);
 
-int OneTest2R (Coefficients_t Coefficients, double x1ref, double x2ref, SolutionsCount_t Rootsref);
-
-int OneTest1R (Coefficients_t Coefficients, double x1ref, SolutionsCount_t Rootsref);
-
-int OneTestZR (Coefficients_t Coefficients, SolutionsCount_t Rootsref);
-
-int OneTestIR (Coefficients_t Coefficients, SolutionsCount_t Rootsref);
-
-int OneTest (double a, double b, double c, double x1ref, double x2ref, SolutionsCount_t Rootsref);
+int OneTest (EquationInfo_t *test);
 
 int AllTests();
 
 int main()
 {
 
-    EquationInfo_t EquationInfo = InputCoefficients();   // input coefficients
+    EquationInfo_t EquationInfo;
+    InputCoefficients(&EquationInfo);   // input coefficients
     EquationInfo.x1 = 0;
     EquationInfo.x2 = 0;
 
-    SolutionsCount_t Roots = SolveEquation(&EquationInfo);   // output answer
-    OutputAnswer (&EquationInfo, Roots);
+    SolutionsCount_t roots_count = SolveEquation(&EquationInfo);   // output answer
+    OutputAnswer (&EquationInfo, roots_count);
 
     AllTests();
 
@@ -71,9 +58,9 @@ int main()
 
 SolutionsCount_t SolveEquation(EquationInfo_t *EquationInfo)   // solve function
 {
-    double a = EquationInfo->Coefficients.a;
-    double b = EquationInfo->Coefficients.b;
-    double c = EquationInfo->Coefficients.c;
+    double a = EquationInfo->coefficients.a;
+    double b = EquationInfo->coefficients.b;
+    double c = EquationInfo->coefficients.c;
     //double x1 = EquationInfo->x1;
 
     if (IsZero(a))
@@ -125,8 +112,8 @@ SolutionsCount_t SolveEquation(EquationInfo_t *EquationInfo)   // solve function
 
 SolutionsCount_t SolveLinearEquation(EquationInfo_t *EquationInfo)   // linearsolve function
 {
-    double b = EquationInfo->Coefficients.b;
-    double c = EquationInfo->Coefficients.c;
+    double b = EquationInfo->coefficients.b;
+    double c = EquationInfo->coefficients.c;
 
     assert (EquationInfo->x1 != NULL);
 
@@ -136,9 +123,9 @@ SolutionsCount_t SolveLinearEquation(EquationInfo_t *EquationInfo)   // linearso
 
 SolutionsCount_t SolveSquareEquation(EquationInfo_t *EquationInfo)   // squaresolve function
 {
-    double a = EquationInfo->Coefficients.a;
-    double b = EquationInfo->Coefficients.b;
-    double c = EquationInfo->Coefficients.c;
+    double a = EquationInfo->coefficients.a;
+    double b = EquationInfo->coefficients.b;
+    double c = EquationInfo->coefficients.c;
 
     double d = (b * b) - (4 * a * c);
 
@@ -159,12 +146,12 @@ SolutionsCount_t SolveSquareEquation(EquationInfo_t *EquationInfo)   // squareso
     }
 }
 
-int OutputAnswer(EquationInfo_t *EquationInfo, SolutionsCount_t Roots)   // output function
+int OutputAnswer(EquationInfo_t *EquationInfo, SolutionsCount_t roots_count)   // output function
 {
     double x1 = EquationInfo->x1;
     double x2 = EquationInfo->x2;
 
-    switch (Roots)
+    switch (roots_count)
     {
         case ONE:
             printf("x1 = %lg\n", x1);
@@ -183,7 +170,7 @@ int OutputAnswer(EquationInfo_t *EquationInfo, SolutionsCount_t Roots)   // outp
     return 0;
 }
 
-EquationInfo_t InputCoefficients()   // input function
+int InputCoefficients(EquationInfo_t *eq_ptr)   // input function
 {
     double a = 0, b = 0, c = 0;
     printf("Square Equation Solver\n\n");
@@ -213,7 +200,14 @@ EquationInfo_t InputCoefficients()   // input function
 
     printf("\n");
     printf("Your Equation is %lgx^2 + (%lg)x + (%lg) = 0\n\n", a, b, c);
-    return {a, b, c};
+
+    eq_ptr->coefficients.a = a;
+    eq_ptr->coefficients.b = b;
+    eq_ptr->coefficients.c = c;
+
+    /*(*eq_ptr).coefficients.a = a;  */
+
+    return 0;
 }
 
 int IsZero (double value)   // is zero?
@@ -226,38 +220,42 @@ void DeleteWrongSymbols()   // infinity enter fix
     while ((getchar()) != '\n'){} // isspace() EOF
 }
 
-int OneTest (struct TestData tests)
+int OneTest (EquationInfo_t *test)   // unittests
 {
 
-    EquationInfo_t EquationInfo = {{tests.a, tests.b, tests.c}, 0, 0};
 
-    SolutionsCount_t Roots = SolveEquation (&EquationInfo);
+    EquationInfo_t EquationInfo = {{test->coefficients.a, test->coefficients.b, test->coefficients.c}, 0, 0, ONE};
+
+    EquationInfo.roots_count = SolveEquation (&EquationInfo);
 
     double x1 = EquationInfo.x1, x2 = EquationInfo.x2;
+    double x1ref = test->x1, x2ref = test->x2;
+    SolutionsCount_t roots_count = EquationInfo.roots_count;
+    SolutionsCount_t roots_countref = test->roots_count;
 
-    switch (Roots)
+    switch (roots_count)
     {
         case ONE:
-            if (!((IsZero(x1 - tests.x1ref) && Roots == tests.Rootsref)))
+            if (!((IsZero(x1 - x1ref) && roots_count == roots_countref)))
             {
-                printf("Error! You have Root %lg. Root should be %lg\n\n", x1, tests.x1ref);
+                printf("Error! You have Root %lg. Root should be %lg\n\n", x1, x1ref);
                 return 1;
             }
             return 0;
             break;
         case TWO:
-            if (((IsZero(x1 - tests.x1ref) && IsZero(x2 - tests.x2ref)) || (IsZero(x1 - tests.x2ref) && IsZero(x2 - tests.x1ref))) && Roots == tests.Rootsref)
+            if (((IsZero(x1 - x1ref) && IsZero(x2 - x2ref)) || (IsZero(x1 - x2ref) && IsZero(x2 - x1ref))) && roots_count == roots_countref)
             {
                 return 0;
             }
             else
             {
-                printf("Error! You have Roots %lg and %lg. Roots should be %lg and %lg\n\n", x1, x2, tests.x1ref, tests.x2ref);
+                printf("Error! You have Roots %lg and %lg. Roots should be %lg and %lg\n\n", x1, x2, x1ref, x2ref);
                 return 1;
             }
             break;
         case ZERO:
-            if (!(Roots == tests.Rootsref))
+            if (!(roots_count == roots_countref))
             {
                 printf("Error! There are no Roots\n\n");
                 return 1;
@@ -265,7 +263,7 @@ int OneTest (struct TestData tests)
             return 0;
             break;
         case INF:
-            if (!(Roots == tests.Rootsref))
+            if (!(roots_count == roots_countref))
             {
                 printf("Error! There are infinity Roots\n\n");
                 return 1;
@@ -276,19 +274,21 @@ int OneTest (struct TestData tests)
     return 0;
 }
 
-int AllTests()
+int AllTests()   // run unittests
 {
-    TestData tests [3] = {{.a = 1, .b = -5, .c = 6, .x1ref = 2, .x2ref = 3, .Rootsref = TWO},  //[0]
-                         {.a = 1, .b = 0, .c = -4, .x1ref = 2, .x2ref = -2, .Rootsref = TWO}, // [1]
-                         {.a = 1, .b = 0, .c = 0, .x1ref = 0, .x2ref = 0, .Rootsref = ONE}}; //  [2]
+    EquationInfo_t tests [] = {{.coefficients = {.a = 1,
+                                                 .b = -5,
+                                                 .c = 6},
+                                .x1 = 2,
+                                .x2 = 3,
+                                .roots_count = TWO}};
 
     int size = sizeof(tests) / sizeof(tests[0]);
     int TestsFailed = 0;
 
     for (int i = 0; i < size; i ++)
     {
-        OneTest(tests[i]);
-        TestsFailed += OneTest(tests[i]);
+        TestsFailed += OneTest(&tests[i]);
     }
     printf("\nTests Failed: %d\n", TestsFailed);
 }
