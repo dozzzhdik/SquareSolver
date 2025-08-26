@@ -1,9 +1,10 @@
 #include "output.h"
 
-int OutputAnswer(EquationInfo_t *EquationInfo, SolutionsCount_t roots_count)
+int OutputAnswer(EquationInfo_t *EquationInfo)
 {
     double x1 = EquationInfo->x1;
     double x2 = EquationInfo->x2;
+    SolutionsCount roots_count = EquationInfo->roots_count;
 
     switch (roots_count)
     {
@@ -23,6 +24,5 @@ int OutputAnswer(EquationInfo_t *EquationInfo, SolutionsCount_t roots_count)
             printf("roots_count error");
             break;
     }
-
     return 0;
 }

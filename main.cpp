@@ -12,8 +12,7 @@ int main()
     EquationInfo.x1 = 0;
     EquationInfo.x2 = 0;
 
-    SolutionsCount_t roots_count = SolveEquation(&EquationInfo);   // output answer
-    OutputAnswer (&EquationInfo, roots_count);
+    OutputAnswer (&EquationInfo);   // output answer
 
     AllTests();
 
