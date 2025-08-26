@@ -6,7 +6,6 @@ SolutionsCount_t SolveEquation(EquationInfo_t *EquationInfo)
     double a = EquationInfo->coefficients.a;
     double b = EquationInfo->coefficients.b;
     double c = EquationInfo->coefficients.c;
-    //double x1 = EquationInfo->x1;
 
     if (IsZero(a))
     {
@@ -30,7 +29,7 @@ SolutionsCount_t SolveEquation(EquationInfo_t *EquationInfo)
             }
             else
             {
-                SolveLinearEquation(EquationInfo);
+                return SolveLinearEquation(EquationInfo);
             }
         }
     }
@@ -45,22 +44,22 @@ SolutionsCount_t SolveEquation(EquationInfo_t *EquationInfo)
             }
             else
             {
-                SolveSquareEquation(EquationInfo);
+                return SolveSquareEquation(EquationInfo);
             }
         }
         else
         {
-            SolveSquareEquation(EquationInfo);
+            return SolveSquareEquation(EquationInfo);
         }
     }
+
+    return ZERO;
 }
 
 SolutionsCount_t SolveLinearEquation(EquationInfo_t *EquationInfo)   // linearsolve function
 {
     double b = EquationInfo->coefficients.b;
     double c = EquationInfo->coefficients.c;
-
-    //assert (EquationInfo->x1 != NULL);
 
     EquationInfo->x1 = -c / b;
     return ONE;
@@ -89,5 +88,6 @@ SolutionsCount_t SolveSquareEquation(EquationInfo_t *EquationInfo)   // squareso
         EquationInfo->x2 = (-b + sqrt(d)) / (2 * a);
         return TWO;
     }
+    return ZERO; // в enum дописать ошибочную штучку
 }
 

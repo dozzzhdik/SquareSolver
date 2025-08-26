@@ -19,6 +19,9 @@ int OutputAnswer(EquationInfo_t *EquationInfo, SolutionsCount_t roots_count)
         case INF:
             printf("Infinity Roots\n");
             break;
+        default:
+            printf("roots_count error");
+            break;
     }
 
     return 0;

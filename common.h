@@ -1,5 +1,5 @@
-#ifndef MY_MODULE_H
-#define MY_MODULE_H
+#ifndef COMMON_H
+#define COMMON_H
 
 #include <assert.h>
 #include <stdio.h>
@@ -25,4 +25,4 @@ typedef struct EquationInfo   // equation elements structure
     SolutionsCount_t roots_count;
 } EquationInfo_t;
 
-#endif // MY_MODULE_H
+#endif // COMMON_H

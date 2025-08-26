@@ -50,6 +50,9 @@ int OneTest (EquationInfo_t *test)
             }
             return 0;
             break;
+        default:
+            printf("roots_count error");
+            break;
     }
     return 0;
 }
@@ -71,4 +74,6 @@ int AllTests()   // run unittests
         TestsFailed += OneTest(&tests[i]);
     }
     printf("\nTests Failed: %d\n", TestsFailed);
+
+    return 0;
 }

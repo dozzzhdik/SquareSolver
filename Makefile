@@ -1,5 +1,5 @@
 all:
-	g++ squaresolver.cpp \
+	g++ main.cpp \
 	    solveequation/solveequation.cpp \
 		smallfunctions/smallfunctions.cpp \
 		output/output.cpp \
