@@ -1,0 +1,25 @@
+#include "output.h"
+
+int OutputAnswer(EquationInfo_t *EquationInfo, SolutionsCount_t roots_count)
+{
+    double x1 = EquationInfo->x1;
+    double x2 = EquationInfo->x2;
+
+    switch (roots_count)
+    {
+        case ONE:
+            printf("x1 = %lg\n", x1);
+            break;
+        case TWO:
+            printf("x1 = %lg\nx2 = %lg\n", x1, x2);
+            break;
+        case ZERO:
+            printf("Zero Roots\n");
+            break;
+        case INF:
+            printf("Infinity Roots\n");
+            break;
+    }
+
+    return 0;
+}
