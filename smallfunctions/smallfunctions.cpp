@@ -7,5 +7,5 @@ int IsZero (double value)
 
 void DeleteWrongSymbols()   // infinity enter fix
 {
-    while ((getchar()) != '\n'){} // isspace() EOF
+    while ((getchar()) != '\n'){}   // isspace() EOF
 }
